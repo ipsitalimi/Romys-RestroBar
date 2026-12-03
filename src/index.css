@@ -1,0 +1,118 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Sage plaster canvas + deep forest ink + warm cream paper */
+    --background: 78 18% 89%;
+    --foreground: 140 30% 14%;
+    --blush: 344 53% 82%;
+    --card: 44 44% 96%;
+    --card-foreground: 140 30% 14%;
+    --popover: 44 44% 97%;
+    --popover-foreground: 140 30% 14%;
+    --primary: 140 30% 14%;
+    --primary-foreground: 44 44% 96%;
+    --secondary: 78 14% 84%;
+    --secondary-foreground: 140 30% 14%;
+    --muted: 78 14% 85%;
+    --muted-foreground: 140 10% 34%;
+    --accent: 78 14% 84%;
+    --accent-foreground: 140 30% 14%;
+    --destructive: 2 55% 42%;
+    --destructive-foreground: 44 44% 96%;
+    --border: 78 12% 78%;
+    --input: 78 12% 74%;
+    --ring: 140 30% 30%;
+    --radius: 0.25rem;
+    --chart-1: 140 30% 24%;
+    --chart-2: 44 40% 62%;
+    --chart-3: 350 30% 70%;
+    --chart-4: 78 20% 55%;
+    --chart-5: 27 40% 60%;
+    --font-heading: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --font-body: "Jost", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --font-script: "Caveat", "Segoe Script", cursive;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    --sidebar-background: 78 18% 90%;
+    --sidebar-foreground: 140 30% 14%;
+    --sidebar-primary: 140 30% 14%;
+    --sidebar-primary-foreground: 44 44% 96%;
+    --sidebar-accent: 78 14% 84%;
+    --sidebar-accent-foreground: 140 30% 14%;
+    --sidebar-border: 78 12% 78%;
+    --sidebar-ring: 140 30% 30%;
+  }
+
+  .dark {
+    --background: 140 18% 10%;
+    --foreground: 44 30% 92%;
+    --blush: 344 45% 70%;
+    --card: 140 16% 13%;
+    --card-foreground: 44 30% 92%;
+    --popover: 140 16% 13%;
+    --popover-foreground: 44 30% 92%;
+    --primary: 44 30% 92%;
+    --primary-foreground: 140 18% 10%;
+    --secondary: 140 14% 18%;
+    --secondary-foreground: 44 30% 92%;
+    --muted: 140 14% 18%;
+    --muted-foreground: 44 10% 68%;
+    --accent: 140 14% 18%;
+    --accent-foreground: 44 30% 92%;
+    --destructive: 2 45% 40%;
+    --destructive-foreground: 44 30% 92%;
+    --border: 140 12% 22%;
+    --input: 140 12% 22%;
+    --ring: 44 20% 70%;
+    --sidebar-background: 140 18% 11%;
+    --sidebar-foreground: 44 20% 90%;
+    --sidebar-primary: 44 30% 92%;
+    --sidebar-primary-foreground: 140 18% 10%;
+    --sidebar-accent: 140 14% 18%;
+    --sidebar-accent-foreground: 44 20% 90%;
+    --sidebar-border: 140 12% 22%;
+    --sidebar-ring: 44 20% 70%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  ::selection {
+    background: hsl(var(--foreground) / 0.12);
+  }
+}
+
+@layer components {
+  .input-bare {
+    @apply w-full border-0 border-b border-foreground/25 bg-transparent pb-2 font-heading text-lg font-light text-foreground outline-none transition-colors focus:border-foreground;
+  }
+}
+
+@layer utilities {
+  /* faint plaster grain — sits over the sage canvas, barely visible */
+  .paper-grain {
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23g)'/%3E%3C/svg%3E");
+    opacity: 0.05;
+    mix-blend-mode: multiply;
+  }
+
+  .small-caps-nav {
+    @apply font-body text-[10px] font-normal uppercase tracking-[0.18em] md:text-[11px];
+  }
+
+  .hairline {
+    @apply block h-px w-10 bg-foreground/40;
+  }
+}

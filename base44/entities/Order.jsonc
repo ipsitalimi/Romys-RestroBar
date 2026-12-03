@@ -1,0 +1,96 @@
+{
+  "name": "Order",
+  "type": "object",
+  "properties": {
+    "customer_name": {
+      "type": "string",
+      "description": "Name the order is under"
+    },
+    "phone": {
+      "type": "string",
+      "description": "Number to call when the order is ready"
+    },
+    "order_type": {
+      "type": "string",
+      "enum": [
+        "Collection",
+        "Dine-in"
+      ],
+      "enumColors": [
+        "blue",
+        "purple"
+      ],
+      "default": "Collection",
+      "description": "How the guest is taking the order"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "One line per dish, e.g. 2 x Courtyard Mezze"
+    },
+    "item_count": {
+      "type": "number",
+      "description": "Total number of items"
+    },
+    "subtotal": {
+      "type": "number",
+      "description": "Order subtotal in rupees, paid on arrival"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Allergies or timing requests"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "new",
+        "preparing",
+        "ready",
+        "collected",
+        "cancelled"
+      ],
+      "enumColors": [
+        "yellow",
+        "blue",
+        "green",
+        "gray",
+        "red"
+      ],
+      "default": "new",
+      "description": "Kitchen progress"
+    }
+  },
+  "required": [
+    "customer_name",
+    "phone",
+    "items",
+    "subtotal"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
